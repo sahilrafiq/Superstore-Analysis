@@ -2,7 +2,7 @@
 
 An end-to-end retail data analysis project using **Python (Pandas)**, **MySQL**, and **Power BI Desktop** to diagnose profitability leakage, quantify the impact of discounting on margins, and deliver actionable pricing recommendations for leadership.
 
-powerbi/dashboard_preview.png
+<img width="655" height="711" alt="dashboard_preview" src="https://github.com/user-attachments/assets/07cb9ba4-9a60-4436-b706-4008acc1cef7" />
 
 ## Project Overview
 
