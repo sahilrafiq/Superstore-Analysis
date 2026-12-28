@@ -1,17 +1,14 @@
 # E-Commerce Profitability & Discount Impact Analysis
 
-An end-to-end retail data analysis project using Python (Pandas), MySQL, and Power BI Desktop to diagnose profitability leakage, quantify the impact of discounting on margins, and deliver actionable pricing recommendations for leadership.
+An end-to-end retail data analysis project using **Python (Pandas)**, **MySQL**, and **Power BI Desktop** to diagnose profitability leakage, quantify the impact of discounting on margins, and deliver actionable pricing recommendations for leadership.
+
 
 
 ## Project Overview
 
-Despite generating \$2.30M in total sales and \$286.2K in net profit (12.47% overall margin), nearly 1 in 5 transactions (18.73%) loses money. This project audits the raw retail transaction data, cleans and standardizes it in Python, runs structured root-cause queries in MySQL, and surfaces the findings in a one-page interactive Power BI executive dashboard.
+Despite generating **\$2.30M** in total sales and **\$286.2K** in net profit (**12.47%** overall margin), nearly **1 in 5 transactions (18.73%)** loses money. This project audits the raw retail transaction data, cleans and standardizes it in Python, runs structured root-cause queries in MySQL, and surfaces the findings in a one-page interactive Power BI executive dashboard.
 
-Core Finding: Uncontrolled discounting above 20% is the primary driver of profitability leakage, wiping out \$135,357.76 in profit across just 1,391 line items.
-
-## SS
-
-![Dashboard](<Screenshot (854).png>)
+**Core Finding:** Uncontrolled discounting above **20%** is the primary driver of profitability leakage, wiping out **\$135,357.76** in profit across just **1,391** line items.
 
 ## Tech Stack & Repository Structure
 
@@ -19,7 +16,7 @@ Core Finding: Uncontrolled discounting above 20% is the primary driver of profit
 - **Database & Root-Cause Analysis:** MySQL, MySQL Workbench
 - **BI & Visualization:** Power BI Desktop (Power Query, DAX, Conditional Formatting)
 
-text
+```text
 ecommerce-profitability-analysis/
 ├── README.md
 ├── data/
@@ -40,7 +37,7 @@ The starting file (`SampleSuperstore.csv`) contains **9,994** transaction line i
 
 `Ship Mode`, `Segment`, `Country`, `City`, `State`, `Postal Code`, `Region`, `Category`, `Sub-Category`, `Sales`, `Quantity`, `Discount`, `Profit`
 
-Key Audit Findings:
+**Key Audit Findings:**
 - **Missing Values:** `0` nulls across all 13 columns.
 - **Exact Duplicates:** `17` fully duplicated rows inflating aggregate sales and profit totals.
 - **Data Type Risk:** `Postal Code` is stored as numeric values, which strips leading zeros on East Coast ZIP codes unless forced to text.
@@ -112,27 +109,27 @@ Cross-tabulating `Region × Category` confirms that **Central × Furniture** is 
 
 Built in `powerbi/superstore_profit_dashboard.pbix` as a single-page executive view:
 
-- Power Query Modeling: Preserved `Postal Code` as Text and added a numeric `discount_sort` conditional column (`1` to `4`) using Sort by Column so `discount_bucket` displays in logical ascending order rather than alphabetically.
-- Core DAX Measures:
-  dax
+- **Power Query Modeling:** Preserved `Postal Code` as Text and added a numeric `discount_sort` conditional column (`1` to `4`) using **Sort by Column** so `discount_bucket` displays in logical ascending order rather than alphabetically.
+- **Core DAX Measures:**
+  ```dax
   Total Sales = SUM(superstore_clean[Sales])
   Total Profit = SUM(superstore_clean[Profit])
   Profit Margin % = DIVIDE([Total Profit], [Total Sales], 0)
   Loss Row % = DIVIDE(SUM(superstore_clean[is_loss]), COUNTROWS(superstore_clean), 0)
   Avg Discount % = AVERAGE(superstore_clean[Discount])
-
-- Visual Design:
-  - Top Banner: Interactive dropdown slicers for `Region`, `Category`, and `Segment`.
-  - KPI Strip: Four executive cards (`Total Sales`, `Total Profit`, `Profit Margin %`, `Loss Row %`).
-  - Four Action-Title Visuals: Sub-Category profit bar chart, Discount Bucket column chart, Bottom-5 Loss States bar chart, and a Region × Category margin heatmap matrix—with consistent red/blue conditional formatting to isolate losses instantly.
+  ```
+- **Visual Design:**
+  - **Top Banner:** Interactive dropdown slicers for `Region`, `Category`, and `Segment`.
+  - **KPI Strip:** Four executive cards (`Total Sales`, `Total Profit`, `Profit Margin %`, `Loss Row %`).
+  - **Four Action-Title Visuals:** Sub-Category profit bar chart, Discount Bucket column chart, Bottom-5 Loss States bar chart, and a Region × Category margin heatmap matrix—with consistent red/blue conditional formatting to isolate losses instantly.
 
 ## 6. Business Recommendations
 
-1. Implement a 20% Standard Discount Cap: Require manager approval for any discount above 20%, prioritizing Texas, Ohio, Pennsylvania, Illinois, and North Carolina first. Even cutting `>20%` discount volume in half could recover \$60K+ in annual profit.
-2. Audit Furniture Pricing & Promo Rules: Revisit list pricing, shipping cost pass-through, and promotional stacking on Tables and Bookcases—especially in the Central region, where a 29.8% average discount turns \$163K in Furniture revenue into a net loss.
+1. **Implement a 20% Standard Discount Cap:** Require manager approval for any discount above 20%, prioritizing **Texas, Ohio, Pennsylvania, Illinois, and North Carolina** first. Even cutting `>20%` discount volume in half could recover **\$60K+** in annual profit.
+2. **Audit Furniture Pricing & Promo Rules:** Revisit list pricing, shipping cost pass-through, and promotional stacking on **Tables** and **Bookcases**—especially in the **Central** region, where a 29.8% average discount turns \$163K in Furniture revenue into a net loss.
 
 ## 7. How to Reproduce Locally
 
-1. Clean the Data: Run `python notebooks/01_audit_and_clean.py` to generate `data/clean/superstore_clean.csv` and verify control totals.
-2. Run SQL Analysis: Import `data/clean/superstore_clean.csv` into MySQL (`ecommerce_project.superstore_clean`) and execute `sql/02_root_cause_analysis.sql`.
-3. Open the Dashboard: Launch `powerbi/superstore_profit_dashboard.pbix` in Power BI Desktop and point the CSV source path to your local `superstore_clean.csv` if prompted.
+1. **Clean the Data:** Run `python notebooks/01_audit_and_clean.py` to generate `data/clean/superstore_clean.csv` and verify control totals.
+2. **Run SQL Analysis:** Import `data/clean/superstore_clean.csv` into MySQL (`ecommerce_project.superstore_clean`) and execute `sql/02_root_cause_analysis.sql`.
+3. **Open the Dashboard:** Launch `powerbi/superstore_profit_dashboard.pbix` in Power BI Desktop and point the CSV source path to your local `superstore_clean.csv` if prompted.
